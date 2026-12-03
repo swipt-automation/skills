@@ -7,6 +7,7 @@ commands:
   device    Manage the devices and read their logs
   swiplet   Manage the swiplets on the device
   repl      Run JavaScript in the REPL session on the device
+  driver    Serve the Swipt API and MCP for a device from this computer
   sideload  Sideload Swipt
   version   Print the version
 
@@ -18,21 +19,22 @@ Make, build and deploy swiplet projects
 usage: swipt project COMMAND
 
 commands:
-  create DIRECTORY     Make a swiplet project in a new or empty directory
-  build [PROJECT]      Bundle the project into dist/<swiplet.id>.swiplet
-  source [SWIPLET...]  Collect the built swiplets into dist/ with a swiplets.json
-  deploy [PROJECT]     Build the project and install it on the device
-  develop [PROJECT]    Build, install and follow a swiplet project as it changes
+  create DIRECTORY --platforms OS[,OS]  Make a swiplet project in a new or empty directory
+  build [PROJECT]                       Bundle the project into dist/<swiplet.id>.swiplet
+  source [SWIPLET...]                   Collect the built swiplets into dist/ with a swiplets.json
+  deploy [PROJECT]                      Build the project and install it on the device
+  develop [PROJECT]                     Build, install and follow a swiplet project as it changes
 
 options:
   -h, --help  help
 
 Make a swiplet project in a new or empty directory
 
-usage: swipt project create DIRECTORY
+usage: swipt project create DIRECTORY --platforms OS[,OS]
 
 options:
-  -h, --help  help
+  --platforms OS[,OS]  the systems that the swiplet supports: ios, android, or both separated by a comma
+  -h, --help           help
 
 Bundle the project into dist/<swiplet.id>.swiplet
 
@@ -70,11 +72,12 @@ Manage the devices and read their logs
 usage: swipt device COMMAND
 
 commands:
-  list         List the devices, adding the ones found on the local network
-  add URL      Add a device by its URL; needed when it's remote or requires a token
-  remove NAME  Forget a device
-  stop         Stop the Swipt server
-  logs         Print the logs
+  list           List the devices, adding the ones found on the local network
+  add URL        Add a device by its URL; needed when it's remote or requires a token
+  remove NAME    Forget a device
+  stop           Stop serving the Swipt API
+  logs           Print the logs
+  jit BUNDLE_ID  Enable JIT for a running app
 
 options:
   -h, --help  help
@@ -100,7 +103,7 @@ usage: swipt device remove NAME
 options:
   -h, --help  help
 
-Stop the Swipt server
+Stop serving the Swipt API
 
 usage: swipt device stop
 
@@ -119,6 +122,14 @@ options:
   --since DURATION       maximum age
   --level LEVEL          minimum level (default info)
   --swiplet ID           swiplet ID
+  -h, --help             help
+
+Enable JIT for a running app
+
+usage: swipt device jit BUNDLE_ID
+
+options:
+  -d, --device NAME|URL  the device to use
   -h, --help             help
 
 Manage the swiplets on the device
@@ -376,6 +387,20 @@ options:
   -d, --device NAME|URL  the device to use
   -h, --help             help
 
+Serve the Swipt API and MCP for a device from this computer
+
+usage: swipt driver
+
+Only one can control the device at a time: Swipt on it, or the driver on one computer.
+
+options:
+  -d, --device NAME|UDID  the device to use
+  --passcode CODE         the device's passcode, which Swipt enters to unlock it; it's remembered for the device, and empty forgets it
+  --passcode-type TYPE    pin (4 or 6 digits, default), numeric or alphanumeric
+  --token TOKEN           require this token from API clients
+  --random-token          require a random token from API clients
+  -h, --help              help
+
 Sideload Swipt
 
 usage: swipt sideload COMMAND
@@ -387,62 +412,62 @@ commands:
   uninstall  Remove Swipt
 
 options:
-  -d, --device NAME|UDID  the device to use
-  --team ID               team ID, required if more than one
-  -h, --help              help
+  -d, --device NAME|ID  the device to use
+  --team ID             Apple team ID, required on iOS if more than one
+  -h, --help            help
 
 Install Swipt
 
 usage: swipt sideload install
 
 options:
-  -d, --device NAME|UDID  the device to use
-  --team ID               team ID, required if more than one
-  --passcode CODE         set up auto-unlock with this passcode
-  --passcode-type TYPE    pin (4 or 6 digits, default), numeric or alphanumeric
-  --nightly               use nightly build
-  --force                 install over the same or a later build
-  --no-setup              don't pair Swipt, trust its developer or publish its API
-  --no-setup-pair         don't pair Swipt
-  --no-setup-api          don't publish the API to the local network
-  -h, --help              help
+  -d, --device NAME|ID  the device to use
+  --team ID             Apple team ID, required on iOS if more than one
+  --passcode CODE       set up auto-unlock with this passcode
+  --passcode-type TYPE  pin (default), numeric or alphanumeric on iOS; pin, pattern, password or none on Android
+  --nightly             use nightly build
+  --force               install over the same or a later build
+  --no-setup            don't set up Swipt or publish its API
+  --no-setup-pair       don't pair Swipt on iOS
+  --no-setup-api        don't publish the API to the local network
+  -h, --help            help
 
 Update or renew Swipt
 
 usage: swipt sideload update
 
 options:
-  -d, --device NAME|UDID  the device to use
-  --team ID               team ID, required if more than one
-  --passcode CODE         unlock device with this passcode
-  --passcode-type TYPE    pin (4 or 6 digits, default), numeric or alphanumeric
-  --nightly               use nightly build
-  --no-setup              don't pair Swipt, trust its developer or publish its API
-  --no-setup-pair         don't pair Swipt
-  --no-setup-api          don't publish the API to the local network
-  -h, --help              help
+  -d, --device NAME|ID  the device to use
+  --team ID             Apple team ID, required on iOS if more than one
+  --passcode CODE       unlock device with this passcode
+  --passcode-type TYPE  pin (default), numeric or alphanumeric on iOS; pin, pattern, password or none on Android
+  --nightly             use nightly build
+  --no-setup            don't set up Swipt or publish its API
+  --no-setup-pair       don't pair Swipt on iOS
+  --no-setup-api        don't publish the API to the local network
+  -h, --help            help
 
 Set up Swipt
 
 usage: swipt sideload setup
 
 options:
-  -d, --device NAME|UDID  the device to use
-  --team ID               team ID, required if more than one
-  --passcode CODE         set up auto-unlock with this passcode
-  --passcode-type TYPE    pin (4 or 6 digits, default), numeric or alphanumeric
-  --no-setup-pair         don't pair Swipt
-  --no-setup-api          don't publish the API to the local network
-  -h, --help              help
+  -d, --device NAME|ID  the device to use
+  --team ID             Apple team ID, required on iOS if more than one
+  --passcode CODE       set up auto-unlock with this passcode
+  --passcode-type TYPE  pin (default), numeric or alphanumeric on iOS; pin, pattern, password or none on Android
+  --no-setup-pair       don't pair Swipt on iOS
+  --no-setup-api        don't publish the API to the local network
+  -h, --help            help
 
 Remove Swipt
 
 usage: swipt sideload uninstall
 
 options:
-  -d, --device NAME|UDID  the device to use
-  --team ID               team ID, required if more than one
-  -h, --help              help
+  -d, --device NAME|ID  the device to use
+  --team ID             Apple team ID, required on iOS if more than one
+  -h, --help            help
 
 Print the version
 

@@ -9,7 +9,8 @@ The universal iOS automation platform.
 
 ## Requirements
 
-- iOS 27
+- iOS 27 (First-tier support)
+- iOS 17–26
 
 ## Architecture
 
