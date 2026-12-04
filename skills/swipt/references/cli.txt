@@ -87,6 +87,7 @@ List the devices, adding the ones found on the local network
 usage: swipt device list
 
 options:
+  -a, --all   also list the devices that are offline
   -h, --help  help
 
 Add a device by its URL; needed when it's remote or requires a token
