@@ -9,12 +9,12 @@ The universal iOS automation platform.
 
 ## Requirements
 
-- iOS 27 (First-tier support)
-- iOS 17–26
+- iOS 17 or later
+- iOS 16.4 or later (jailbroken)
 
 ## Architecture
 
-- Swipt SDK: A TypeScript SDK built upon CoreDevice, Accessibility services, and other developer services.
+- Swipt SDK: A TypeScript SDK built upon CoreDevice, Accessibility services, and other developer services (or system services directly when jailbroken).
 - Swipt API (MCP-compatible): Allows you to run a JS REPL based on the Swipt SDK directly, enabling you to control an iPhone or iPad, manage and debug Swiplets.
 - Swipt CLI: A client for the Swipt API that offers a more comprehensive set of features than MCP.
 - Swiplet: Apps that run within Swipt, built using the Swipt SDK and SwiftUI.
